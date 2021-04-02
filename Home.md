@@ -1,11 +1,15 @@
 # AWS: How to Export Mailbox Content from AWS WorkMail
 
 ## Introduction
-Back in 2017 when I started learning about AWS cloud, I discovered the [AWS WorkMail](https://aws.amazon.com/workmail/) service and decided to take it for a spin. I realized that the service was not on par with Microsoft Exchange Online but I figured it was close enough and the prospect of saving $2/month was so appealing that I migrated my personal email from Office 365 to AWS WorkMail. Everything went well, I could still use Outlook on my laptop and my mobile phone so I migrated my wife's mailbox next bringing our family savings in email cost to $4/month.
+Back in 2017, when I started learning about AWS cloud, I discovered the [AWS WorkMail](https://aws.amazon.com/workmail/) service and decided to take it for a spin. I was fully aware that the service was not on par with Microsoft Exchange Online but I figured it was close enough and the prospect of saving $2/month was so appealing that I migrated my personal email from Office 365 to AWS WorkMail. Everything went well, I could still use Outlook on my laptop and my mobile phone so I migrated my wife's mailbox next bringing our family savings in email cost to $4/month!
 
-After four years of using AWS WorkMail for both personal (myself) and business (my wife is a freelancer) purposes I am disappointed to say that the service has not improved much. In fact, it's gotten worse! The amount of spam and phishing messages that land on our inboxes every day is beyond annoying, it is actually difficult even for an IT pro to safely navigate through.
+After four years of using AWS WorkMail for both personal (myself) and business (my wife is a freelancer) purposes, I am disappointed to say that the service has not improved much. In fact, it's gotten worse! The amount of spam and phishing messages that land on our inboxes every day is beyond annoying, it is actually difficult even for an IT pro to safely navigate through.
 
-Forget about saving $4/month, my wife warned, it is now time to save our marriage! And that's when I started looking into how to export the mailbox out of AWS WorkMail. The documentation [here]( https://docs.aws.amazon.com/workmail/latest/adminguide/mail-export.html) seemed straight-forward but after going through the whole process I realized that it would be worth writing a tutorial on how to provision those prerequisites with [Terraform](https://learn.hashicorp.com/collections/terraform/aws-get-started) and actually perform the export using [AWS Command Line Interface](https://aws.amazon.com/cli/) (CLI). 
+Forget about saving $4/month, my wife warned, it is now time to save our marriage! And that's when I started looking into how to export a mailbox out of AWS WorkMail. The documentation [here]( https://docs.aws.amazon.com/workmail/latest/adminguide/mail-export.html) seemed straight-forward but after going through the whole process I realized that it would be worth writing a tutorial on how to provision those prerequisites with [Terraform](https://learn.hashicorp.com/collections/terraform/aws-get-started) and actually perform the export using [AWS Command Line Interface](https://aws.amazon.com/cli/) (CLI). 
 
 So if you want to export your mailbox out of AWS WorkMail without paying for [third-party]( https://www.nucleustechnologies.com/export-workmail-to-pst/) tools then this tutorial is for you. 
-
+## Prerequisites
+* [Amazon Web Services (AWS) account](http://aws.amazon.com/).
+* An AWS WorkMail [organization](https://docs.aws.amazon.com/workmail/latest/adminguide/add_new_organization.html) with at least one mailbox.
+* Terraform 0.14 installed on your computer. Check out HasiCorp [documentation](https://learn.hashicorp.com/terraform/azure/install) on how to install Terraform.
+* Git installed on your computer. Check out the [download](https://git-scm.com/downloads) page to get the package for your operating system.
