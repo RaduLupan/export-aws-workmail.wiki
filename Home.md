@@ -28,3 +28,9 @@ The [main.tf](https://github.com/RaduLupan/export-aws-workmail/blob/main/main.tf
 * 1 x symmetric AWS KMS Customer Managed Key (CMK) for encrypting the exported messages at rest.
 * 1 x AWS Identity and Access Management (IAM) role with a policy that grants permission to write to the Amazon S3 bucket and encrypt the sent files with the AWS KMS CMK.
 * 1 x AWS IAM user with a policy that allows administrator access on the AWS WorkMail organization (```"workmail:*"```) and [AWS CloudShell](https://aws.amazon.com/cloudshell/) service (```"cloudshell:*"```).
+
+The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/export-aws-workmail/blob/main/vpc/variables.tf) file:
+* **region**: The AWS region where to deploy the S3 bucket in. Must be in the same region where your AWS WorkMail organization lives. In my case that's ```us-east-1```.
+* **s3_prefix**: Prefix to use for the S3 bucket name. A 12-character random string followed by the region code will be appended to the ```s3_prefix``` to construct the S3 bucket name. Defaults to ```aws-workmail-export```.
+* **iam_user**: The name of an existing IAM user with WorkMail and CloudShell admin permissions. If left null a new user will be created. Defaults to null.
+
