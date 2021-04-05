@@ -23,8 +23,8 @@ git clone https://github.com/RaduLupan/export-aws-workmail.git
 
 ## Step 2 — Create the S3 bucket for export and the associated resources
 
-The [main.tf](https://github.com/RaduLupan/export-aws-workmail/blob/main/vpc/main.tf) configuration creates the following resources:
+The [main.tf](https://github.com/RaduLupan/export-aws-workmail/blob/main/main.tf) configuration creates the following resources:
 * 1 x Amazon S3 bucket for exported mailbox content with public access [blocked](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html).
 * 1 x symmetric AWS KMS Customer Managed Key (CMK) for encrypting the exported messages at rest.
 * 1 x AWS Identity and Access Management (IAM) role with a policy that grants permission to write to the Amazon S3 bucket and encrypt the sent files with the AWS KMS CMK.
-* 1 x AWS IAM user with a policy that allows administrator access on the AWS WorkMail organization (```"workmail:*"```) and [AWS CloudShell](https://aws.amazon.com/cloudshell/) (```"cloudshell:*"```).
+* 1 x AWS IAM user with a policy that allows administrator access on the AWS WorkMail organization (```"workmail:*"```) and [AWS CloudShell](https://aws.amazon.com/cloudshell/) service (```"cloudshell:*"```).
