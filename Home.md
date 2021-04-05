@@ -13,3 +13,10 @@ So if you want to export your mailbox out of AWS WorkMail without paying for [th
 * An AWS WorkMail [organization](https://docs.aws.amazon.com/workmail/latest/adminguide/add_new_organization.html) with at least one mailbox.
 * Terraform 0.14 installed on your computer. Check out HasiCorp [documentation](https://learn.hashicorp.com/terraform/azure/install) on how to install Terraform.
 * Git installed on your computer. Check out the [download](https://git-scm.com/downloads) page to get the package for your operating system.
+
+## Step 1 — Clone the [export-aws-workmail](https://github.com/RaduLupan/export-aws-workmail) repository
+First things first, open a Terminal window and clone the repository
+
+```command
+git clone https://github.com/RaduLupan/export-aws-workmail.git
+```
