@@ -15,8 +15,16 @@ So if you want to export your mailbox out of AWS WorkMail without paying for [th
 * Git installed on your computer. Check out the [download](https://git-scm.com/downloads) page to get the package for your operating system.
 
 ## Step 1 — Clone the [export-aws-workmail](https://github.com/RaduLupan/export-aws-workmail) repository
-First things first, open a Terminal window and clone the repository
+First things first, open a Terminal window and clone the repository:
 
 ```command
 git clone https://github.com/RaduLupan/export-aws-workmail.git
 ```
+
+## Step 2 — Create the S3 bucket for export and the associated resources
+
+The [main.tf](https://github.com/RaduLupan/export-aws-workmail/blob/main/vpc/main.tf) configuration creates the following resources:
+* 1 x Amazon S3 bucket for exported mailbox content with public access [blocked](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html).
+* 1 x symmetric AWS KMS Customer Managed Key (CMK) for encrypting the exported messages at rest.
+* 1 x AWS Identity and Access Management (IAM) role with a policy that grants permission to write to the Amazon S3 bucket and encrypt the sent files with the AWS KMS CMK.
+* 1 x AWS IAM user with a policy that allows administrator access on the AWS WorkMail organization (```"workmail:*"```) and [AWS CloudShell](https://aws.amazon.com/cloudshell/) (```"cloudshell:*"```).
