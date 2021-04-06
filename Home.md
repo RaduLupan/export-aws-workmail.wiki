@@ -34,3 +34,30 @@ The following inputs are defined in the [variables.tf](https://github.com/RaduLu
 * **s3_prefix**: Prefix to use for the S3 bucket name. A 12-character random string followed by the region code will be appended to the ```s3_prefix``` to construct the S3 bucket name. Defaults to ```aws-workmail-export```.
 * **iam_user**: The name of an existing IAM user with WorkMail and CloudShell admin permissions. If left null a new user will be created. Defaults to null.
 
+Open your favourite text editor, create a file called **terraform.tfvars** and save it in the **export-aws-workmail** folder: 
+
+```terraform-tfvars
+region = "us-east-1"
+```
+
+You can now proceed with [initializing Terraform](https://www.terraform.io/docs/commands/init.html): 
+
+```command
+terraform init
+```
+
+Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go straight to apply:
+
+```command
+terraform apply
+```
+
+Note the ```Outputs``` section displaying the Amazon Resource Numbers (ARNs) for the IAM role and the KMS key along with the S3 bucket name. Record those values as we are going to use them with the CLI commands. I have redacted my AWS account number in the output below, make sure you use your own values. 
+
+```outputs
+Outputs:
+
+iam_role_arn = "arn:aws:iam::<AWS_ACCOUNT>:role/aws-workmail-export-role"
+kms_key_arn = "arn:aws:kms:us-east-1:<AWS_ACCOUNT>:key/46ab93ad-5ab6-44c3-a6f9-59578a6938a3"
+s3_bucket_name = "aws-workmail-export-lgmyzzngp49c-us-east-1"
+```
