@@ -61,3 +61,6 @@ iam_role_arn = "arn:aws:iam::<AWS_ACCOUNT>:role/aws-workmail-export-role"
 kms_key_arn = "arn:aws:kms:us-east-1:<AWS_ACCOUNT>:key/46ab93ad-5ab6-44c3-a6f9-59578a6938a3"
 s3_bucket_name = "aws-workmail-export-lgmyzzngp49c-us-east-1"
 ```
+
+That's as far as we can go with Terraform, at the time of this writing in April 2021 there is still no [support](https://github.com/hashicorp/terraform-provider-aws/issues/6430) for WorkMail in the AWS provider.
+
