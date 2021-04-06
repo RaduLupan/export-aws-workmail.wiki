@@ -52,7 +52,7 @@ Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go s
 terraform apply
 ```
 
-Note the ```Outputs``` section displaying the Amazon Resource Numbers (ARNs) for the IAM role and the KMS key along with the S3 bucket name. Record those values as we are going to use them with the CLI commands. I have redacted my AWS account number in the output below, make sure you use your own values. 
+Note the ```Outputs``` section displaying the Amazon Resource Numbers (ARNs) for the IAM role and the KMS key along with the S3 bucket name. Record those values as we are going to use them with the CLI commands (I have redacted my AWS account number in the output below, make sure you use your own values). 
 
 ```outputs
 Outputs:
