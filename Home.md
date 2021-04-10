@@ -52,7 +52,7 @@ Skip the [plan](https://www.terraform.io/docs/commands/plan.html) phase and go s
 terraform apply
 ```
 
-Note the ```Outputs``` section displaying the Amazon Resource Numbers (ARNs) for the IAM role and the KMS key along with the S3 bucket name. Record those values as we are going to use them with the CLI commands (I have redacted my AWS account number in the output below, make sure you use your own values). 
+Note the ```Outputs``` section displaying the Amazon Resource Numbers (ARNs) for the IAM role and the KMS key along with the S3 bucket name. Record those values as we are going to use them with the CLI commands (I have redacted my AWS account number in the output below, make sure you use your own account number). 
 
 ```outputs
 Outputs:
@@ -62,5 +62,11 @@ kms_key_arn = "arn:aws:kms:us-east-1:<AWS_ACCOUNT>:key/46ab93ad-5ab6-44c3-a6f9-5
 s3_bucket_name = "aws-workmail-export-lgmyzzngp49c-us-east-1"
 ```
 
-That's as far as we can go with Terraform, at the time of this writing in April 2021 there is still no [support](https://github.com/hashicorp/terraform-provider-aws/issues/6430) for WorkMail in the AWS provider.
+That's as far as we can go with Terraform, at the time of this writing in April 2021 there is still no [support](https://github.com/hashicorp/terraform-provider-aws/issues/6430) for WorkMail in the AWS provider. We will logon to the AWS console next and use the browser-based CLI to perform the export.
+
+## Step 3 (Optional) - Logon to AWS and set a password for the mail-export-admin IAM user
+
+If you specified an existing IAM user in the ```iam_user``` variable in step 2 then you can skip this step. Otherwise, if you left the ```iam_user``` to its default value of null, like I did, then a new IAM user called ```mail-export-admin``` was created and you now need to set a password for it. 
+
+Logon to your AWS console with as an IAM administrator, select the **IAM** service -> **Users** -> **mail-export-admin**. Click the **Security Credentials** tab -> **Console password** and set a password for this user.
 
