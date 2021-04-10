@@ -82,4 +82,4 @@ Click on the CloudShell icon in the top right corner of your AWS console, and wa
 aws workmail list-users --organization-id m-530cdcd147ca4e7ab6172a4e95c429b8 --no-paginate
 ```
 
-![aws-cloudshell-1](./images/aws-cloudshell-1.png)
+![aws-cloudshell-1](./images/aws-cloudhsell-1.PNG)
