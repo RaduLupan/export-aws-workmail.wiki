@@ -85,3 +85,7 @@ aws workmail list-users --organization-id m-530cdcd147ca4e7ab6172a4e95c429b8 --n
 ```
 
 ![aws-cloudshell-1](./images/aws-cloudshell-1.PNG)
+
+My wife's name is Delia and her user ID is ```1e03f25a-39c8-40ce-b61c-794a2fc7b9dd``` so that is the mailbox that we are going to export next.
+
+## Step 5 - Start mailbox export job
