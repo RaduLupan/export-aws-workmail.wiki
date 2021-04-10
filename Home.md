@@ -64,9 +64,12 @@ s3_bucket_name = "aws-workmail-export-lgmyzzngp49c-us-east-1"
 
 That's as far as we can go with Terraform, at the time of this writing in April 2021 there is still no [support](https://github.com/hashicorp/terraform-provider-aws/issues/6430) for WorkMail in the AWS provider. We will logon to the AWS console next and use the browser-based CLI to perform the export.
 
-## Step 3 (Optional) - Logon to AWS and set a password for the mail-export-admin IAM user
-
-If you specified an existing IAM user in the ```iam_user``` variable in step 2 then you can skip this step. Otherwise, if you left the ```iam_user``` to its default value of null, like I did, then a new IAM user called ```mail-export-admin``` was created and you now need to set a password for it. 
+## Step 3 Logon to AWS and set a password for the mail-export-admin IAM user
 
 Logon to your AWS console with as an IAM administrator, select the **IAM** service -> **Users** -> **mail-export-admin**. Click the **Security Credentials** tab -> **Console password** and set a password for this user.
 
+## Step 4 - Get your AWS WorkMail Organization ID and mailbox ID
+
+Logon to your AWS account as the ```mail-export-admin``` IAM user, select the WorkMail service in the region where your organization is and make a note of your Organization ID. 
+
+My WorkMail organization is in ```us-east-1``` region and the org ID is ```m-530cdcd147ca4e7ab6172a4e95c429b8```
