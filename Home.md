@@ -76,7 +76,9 @@ My WorkMail organization is in ```us-east-1``` region and the org ID is ```m-530
 
 ![aws-workmail-org-1](./images/aws-workmail-org-1.PNG)
 
-Click on the CloudShell icon in the top right corner of your AWS console, and wait for the terminal to launch. Run the following commmand to list the users and get the ID of the mailbox you want to export (feed in the value recorded above for the ```--organization-id``` argument)
+Click on the CloudShell icon in the top right corner of your AWS console, and wait for the terminal to launch. 
+
+Run the following commmand to list the users and get the ID of the mailbox you want to export (feed in the value recorded above for the ```--organization-id``` argument)
 
 ```command
 aws workmail list-users --organization-id m-530cdcd147ca4e7ab6172a4e95c429b8 --no-paginate
