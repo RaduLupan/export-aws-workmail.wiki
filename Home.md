@@ -73,3 +73,5 @@ Logon to your AWS console with as an IAM administrator, select the **IAM** servi
 Logon to your AWS account as the ```mail-export-admin``` IAM user, select the WorkMail service in the region where your organization is and make a note of your Organization ID. 
 
 My WorkMail organization is in ```us-east-1``` region and the org ID is ```m-530cdcd147ca4e7ab6172a4e95c429b8```
+
+![aws-workmail-org-1](./images/aws-workmail-org-1.PNG)
