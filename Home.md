@@ -114,7 +114,7 @@ The start-mailbox-export-job command outputs the ID of the job:
     "JobId": "be6a1227-7e1f-331e-a9ef-167822d984be"
 }
 ```
-Which you can then feed to the [describe-mailbox-export-job](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/workmail/describe-mailbox-export-job.html) command to get the status.
+You can then feed the ```JobId``` to the [describe-mailbox-export-job](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/workmail/describe-mailbox-export-job.html) command to get the status:
 
 ```command
 aws workmail describe-mailbox-export-job --organization-id m-530cdcd147ca4e7ab6172a4e95c429b8 --job-id be6a1227-7e1f-331e-a9ef-167822d984be
