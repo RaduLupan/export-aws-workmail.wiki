@@ -103,4 +103,8 @@ aws workmail start-mailbox-export-job \
     --s3-prefix delia
 ```
 
-You may have to remove the backslashes and run everything as a single line as CloudShell does not like the multiple-lines commands.
+You may have to remove the backslashes and run everything as a single line as CloudShell does not like the multiline commands.
+
+In the image below you can see the job started and is now running:
+
+![aws-cloudshell-2](./images/aws-cloudshell-2.PNG)
