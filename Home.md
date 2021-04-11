@@ -86,12 +86,12 @@ aws workmail list-users --organization-id m-530cdcd147ca4e7ab6172a4e95c429b8 --n
 
 ![aws-cloudshell-1](./images/aws-cloudshell-1.PNG)
 
-My wife's name is Delia and her user ID is ```1e03f25a-39c8-40ce-b61c-794a2fc7b9dd``` so that is the mailbox that we are going to export next.
+My wife's name is Delia and her user ID (entity ID) is ```1e03f25a-39c8-40ce-b61c-794a2fc7b9dd``` so that is the mailbox that we are going to export next.
 
 ## Step 5 - Export mailbox content to S3 bucket
 
 Now that we have the IDs of the WorkMail organization and the user we want to export, we can use the [aws workmail start-mailbox-export-job]( https://awscli.amazonaws.com/v2/documentation/api/latest/reference/workmail/start-mailbox-export-job.html) CLI command to start the export job.
-We will feed the output values in Step 2 in to the ```--role-arn```, ```--kms-key-arn``` and ```--s3-bucket-name``` arguments respectively and specify a folder name for the ```s3-prefix``` argument.
+We will feed the output values in Step 2 in to the ```--role-arn```, ```--kms-key-arn``` and ```--s3-bucket-name``` arguments respectively and specify a folder name for the ```--s3-prefix``` argument.
 
 ```command
 aws workmail start-mailbox-export-job \
