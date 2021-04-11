@@ -91,7 +91,7 @@ My wife's name is Delia and her user ID is ```1e03f25a-39c8-40ce-b61c-794a2fc7b9
 ## Step 5 - Export mailbox content to S3 bucket
 
 Now that we have the IDs of the WorkMail organization and the user we want to export, we can use the [aws workmail start-mailbox-export-job]( https://awscli.amazonaws.com/v2/documentation/api/latest/reference/workmail/start-mailbox-export-job.html) CLI command to start the export job.
-We will feed the output values in Step 2 in to the ```--role-arn```, ```--kms-key-arn``` and ```--s3-bucket-name``` arguments respectively.
+We will feed the output values in Step 2 in to the ```--role-arn```, ```--kms-key-arn``` and ```--s3-bucket-name``` arguments respectively and specify a folder name for the ```s3-prefix``` argument.
 
 ```command
 aws workmail start-mailbox-export-job \
@@ -136,7 +136,7 @@ You can see that the job is running and estimated progress is 82% done:
 }
 ```
 
-It took about 33 minutes for my wife's mailbox (7.5GB in size) to complete the export:
+After 33 minutes, my wife's mailbox (7.5GB in size) completed the export:
 
 ```
 [cloudshell-user@ip-10-1-164-179 ~]$ aws workmail describe-mailbox-export-job --organization-id m-530cdcd147ca4e7ab6172a4e95c429b8 --job-id be6a1227-7e1f-331e-a9ef-167822d984be
@@ -154,3 +154,6 @@ It took about 33 minutes for my wife's mailbox (7.5GB in size) to complete the e
 }
 [cloudshell-user@ip-10-1-164-179 ~]$ 
 ```
+Check the S3 bucket and note the .zip archive that contains the exported mailbox content in the folder that you specified (which is ```delia``` in my case):
+
+![aws-s3-1](./images/aws-s3-1.PNG)
