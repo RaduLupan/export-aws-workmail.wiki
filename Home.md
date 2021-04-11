@@ -95,14 +95,12 @@ We will feed the output values in Step 2 in to the ```--role-arn```, ```--kms-ke
 
 ```command
 aws workmail start-mailbox-export-job \
-			 --organization-id m-530cdcd147ca4e7ab6172a4e95c429b8 \
-             --entity-id 1e03f25a-39c8-40ce-b61c-794a2fc7b9dd \
-			 --role-arn arn:aws:iam::<AWS_ACCOUNT>:role/aws-workmail-export-role \
-             --kms-key-arn arn:aws:kms:us-east-1:<AWS_ACCOUNT>:key/46ab93ad-5ab6-44c3-a6f9-59578a6938a3 \
-			 --s3-bucket-name aws-workmail-export-lgmyzzngp49c-us-east-1 \
-			 --s3-prefix delia
+    --organization-id m-530cdcd147ca4e7ab6172a4e95c429b8 \
+    --entity-id 1e03f25a-39c8-40ce-b61c-794a2fc7b9dd \
+    --role-arn arn:aws:iam::<AWS_ACCOUNT>:role/aws-workmail-export-role \
+    --kms-key-arn arn:aws:kms:us-east-1:<AWS_ACCOUNT>:key/46ab93ad-5ab6-44c3-a6f9-59578a6938a3 \
+    --s3-bucket-name aws-workmail-export-lgmyzzngp49c-us-east-1 \
+    --s3-prefix delia
 ```
 
-***
-You may have to remove the backslashes (\) and run everything as a single line as CloudShell does not like the multiple-lines commands.
-***
+You may have to remove the backslashes and run everything as a single line as CloudShell does not like the multiple-lines commands.
