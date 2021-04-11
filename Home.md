@@ -120,9 +120,21 @@ You can then feed the ```JobId``` to the [describe-mailbox-export-job](https://a
 aws workmail describe-mailbox-export-job --organization-id m-530cdcd147ca4e7ab6172a4e95c429b8 --job-id be6a1227-7e1f-331e-a9ef-167822d984be
 ```
 
-In the image below you can see the job started and is now running:
-
-![aws-cloudshell-2](./images/aws-cloudshell-2.PNG)
+You can see that the job is running and estimated progress is 82% done:
+```
+[cloudshell-user@ip-10-1-164-179 ~]$ aws workmail describe-mailbox-export-job --organization-id m-530cdcd147ca4e7ab6172a4e95c429b8 --job-id be6a1227-7e1f-331e-a9ef-167822d984be
+{
+    "EntityId": "1e03f25a-39c8-40ce-b61c-794a2fc7b9dd",
+    "RoleArn": "arn:aws:iam::<AWS_ACCOUNT>:role/aws-workmail-export-role",
+    "KmsKeyArn": "arn:aws:kms:us-east-1:<AWS_ACCOUNT>:key/46ab93ad-5ab6-44c3-a6f9-59578a6938a3",
+    "S3BucketName": "aws-workmail-export-lgmyzzngp49c-us-east-1",
+    "S3Prefix": "delia",
+    "S3Path": "delia/1e03f25a-39c8-40ce-b61c-794a2fc7b9dd-1618161711-be6a1227-7e1f-331e-a9ef-167822d984be.zip",
+    "EstimatedProgress": 82,
+    "State": "RUNNING",
+    "StartTime": "2021-04-11T17:21:51.010000+00:00"
+}
+```
 
 It took about 33 minutes for my wife's mailbox (7.5GB in size) to complete the export:
 
