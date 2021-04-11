@@ -103,7 +103,11 @@ aws workmail start-mailbox-export-job \
     --s3-prefix delia
 ```
 
-You may have to remove the backslashes and run everything as a single line as CloudShell does not like the multiline commands. The start-mailbox-export-job command outputs the ID of the job:
+***
+You may have to remove the backslashes and run everything as a single line as CloudShell does not like the multiline commands. 
+***
+
+The start-mailbox-export-job command outputs the ID of the job:
 
 ```output
 {
