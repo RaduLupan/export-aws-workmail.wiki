@@ -157,3 +157,5 @@ After 33 minutes, my wife's mailbox (7.5GB in size) completed the export:
 Check the S3 bucket and note the .zip archive that contains the exported mailbox content in the folder that you specified (which is ```delia``` in my case):
 
 ![aws-s3-1](./images/aws-s3-1.PNG)
+
+## Step 6 - Import MIME messages into Outlook
