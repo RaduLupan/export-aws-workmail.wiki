@@ -175,4 +175,8 @@ That's it, now my wife's new mailbox lives happily in Office 365 and she got her
 
 ## Conclusion
 
-In this tutorial, I have shown how to export a mailbox from an Amazon WorkMail organization. Terraform came to the rescue for provisioning the prerequisites which if done manually could have been challenging (it definitely was challenging for me when I did the manual test, it took me some time to get the IAM permissions right). The export itself was done via AWS CLI  and I used CloudShell, the browser-based terminal to run the CLI commands. Finally, I showed you how you can import the .eml messages into Outlook using an old-fashion [VB script](https://www.howto-outlook.com/howto/import-eml-files.htm).
+In this tutorial, I have shown how to export a mailbox from an Amazon WorkMail organization. Terraform came to the rescue for provisioning the prerequisites which if done manually could have been challenging (it definitely was challenging for me when I did the manual test, it took me some time to get the IAM permissions right). The export itself was done via AWS CLI  and I used CloudShell, the browser-based terminal, to run the CLI commands. Finally, I showed you how you can import the .eml messages into Outlook using an old-fashion [VB script](https://www.howto-outlook.com/howto/import-eml-files.htm).
+
+I hope you find this useful and want to thank you for your time.
+
+Radu Lupan
