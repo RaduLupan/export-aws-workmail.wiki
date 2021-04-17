@@ -1,13 +1,13 @@
 # AWS: How to Export Mailbox Content from AWS WorkMail
 
 ## Introduction
-Back in 2017, when I started learning about AWS cloud, I discovered the [AWS WorkMail](https://aws.amazon.com/workmail/) service and decided to take it for a spin. I was fully aware that the service was not on par with Microsoft Exchange Online but I figured it was close enough and the prospect of saving $2/month was so appealing that I migrated my personal email from Office 365 to AWS WorkMail. Everything went well, I could still use Outlook on my laptop and my mobile phone so I migrated my wife's mailbox next bringing our family savings in email cost to $4/month!
+Back in 2017, when I started learning about AWS cloud, I discovered the [Amazon WorkMail](https://aws.amazon.com/workmail/) service and decided to take it for a spin. I was aware that the service was not on par with Microsoft Exchange Online but I figured it was close enough and the prospect of saving $2/month was so appealing that I migrated my personal email from Office 365 to Amazon WorkMail. Everything went well, I could still use Outlook on my laptop and my mobile phone so I migrated my wife's mailbox next bringing our family savings in email cost to $4/month!
 
-After four years of using AWS WorkMail for both personal (myself) and business (my wife is a freelancer) purposes, I am disappointed to say that the service has not improved much. In fact, it's gotten worse! The amount of spam and phishing messages that land on our inboxes every day is beyond annoying, it is actually difficult even for an IT pro to safely navigate through.
+After four years of using Amazon WorkMail for both personal (myself) and business (my wife is a freelancer) purposes, I am disappointed to say that the service has not improved much. In fact, it's gotten worse! The amount of spam and phishing messages that land on our inboxes every day is beyond annoying, it is actually difficult even for an IT pro to safely navigate through.
 
-Forget about saving $4/month, my wife warned, it is now time to save our marriage! And that's when I started looking into how to export a mailbox out of AWS WorkMail. The documentation [here]( https://docs.aws.amazon.com/workmail/latest/adminguide/mail-export.html) seemed straight-forward but after going through the whole process I realized that it would be worth writing a tutorial on how to provision those prerequisites with [Terraform](https://learn.hashicorp.com/collections/terraform/aws-get-started) and actually perform the export using [AWS Command Line Interface](https://aws.amazon.com/cli/) (CLI). 
+Forget about saving $4/month, my wife warned, it is now time to save our marriage! And that's when I started looking into how to export a mailbox out of Amazon WorkMail. The documentation [here]( https://docs.aws.amazon.com/workmail/latest/adminguide/mail-export.html) seemed straight-forward but after going through the whole process I realized that it would be worth writing a tutorial on how to provision those prerequisites with [Terraform](https://learn.hashicorp.com/collections/terraform/aws-get-started) and actually perform the export using [AWS Command Line Interface](https://aws.amazon.com/cli/) (CLI). 
 
-So if you want to export your mailbox out of AWS WorkMail without paying for [third-party]( https://www.nucleustechnologies.com/export-workmail-to-pst/) tools then this tutorial is for you. 
+So if you want to export your mailbox out of Amazon WorkMail without paying for [third-party]( https://www.nucleustechnologies.com/export-workmail-to-pst/) tools then this tutorial is for you. 
 ## Prerequisites
 * [Amazon Web Services (AWS) account](http://aws.amazon.com/).
 * An AWS WorkMail [organization](https://docs.aws.amazon.com/workmail/latest/adminguide/add_new_organization.html) with at least one mailbox.
@@ -164,8 +164,11 @@ Download the .zip file from S3, in my case, ```1e03f25a-39c8-40ce-b61c-794a2fc7b
 
 Note the subfolders corresponding to your Inbox, Sent Items, Deleted Items, etc. where your messages reside in .eml format.
 In my case, after having migrated my wife's email to Office 365, I needed a way to import those .eml messages into Outlook. I used the ```import-eml.vbs``` script that I had found [here](https://www.howto-outlook.com/howto/import-eml-files.htm) which did a pretty good job.
-With your Outlook open, run the ```import-eml.vbs``` script and point to the folder containing the .eml messages that you want to import. Then select the destination folder in your Outlook that will receive those messages. 
+
+With your Outlook open, run the ```import-eml.vbs``` script and point to the folder containing the .eml messages that you want to import. Then select the destination folder in your Outlook that your messages will go to. 
 
 ![import-eml-1](./images/import-eml-1.PNG)
 
 With my wife's mailbox being almost 7.5GB in size, I had to run the script multiple times as it kept crashing at times but being that I only needed to do one mailbox it was not too bad. 
+
+That's it, now my wife's new mailbox lives happily in Office 365 and she got her old messages back. I can safely delete her user in my Amazon WorkMail organization.
