@@ -1,4 +1,4 @@
-# AWS: How to Export Mailbox Content from AWS WorkMail
+# AWS: How to Export Mailbox Content from Amazon WorkMail
 
 ## Introduction
 Back in 2017, when I started learning about AWS cloud, I discovered the [Amazon WorkMail](https://aws.amazon.com/workmail/) service and decided to take it for a spin. I was aware that the service was not on par with Microsoft Exchange Online but I figured it was close enough and the prospect of saving $2/month was so appealing that I migrated my personal email from Office 365 to Amazon WorkMail. Everything went well, I could still use Outlook on my laptop and my mobile phone so I migrated my wife's mailbox next bringing our family savings in email cost to $4/month!
@@ -10,7 +10,7 @@ Forget about saving $4/month, my wife warned, it is now time to save our marriag
 So if you want to export your mailbox out of Amazon WorkMail without paying for [third-party]( https://www.nucleustechnologies.com/export-workmail-to-pst/) tools then this tutorial is for you. 
 ## Prerequisites
 * [Amazon Web Services (AWS) account](http://aws.amazon.com/).
-* An AWS WorkMail [organization](https://docs.aws.amazon.com/workmail/latest/adminguide/add_new_organization.html) with at least one mailbox.
+* An Amazon WorkMail [organization](https://docs.aws.amazon.com/workmail/latest/adminguide/add_new_organization.html) with at least one mailbox.
 * Terraform 0.14 installed on your computer. Check out HasiCorp [documentation](https://learn.hashicorp.com/terraform/azure/install) on how to install Terraform.
 * Git installed on your computer. Check out the [download](https://git-scm.com/downloads) page to get the package for your operating system.
 
@@ -27,10 +27,10 @@ The [main.tf](https://github.com/RaduLupan/export-aws-workmail/blob/main/main.tf
 * 1 x Amazon S3 bucket for exported mailbox content with public access [blocked](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html).
 * 1 x symmetric AWS KMS Customer Managed Key (CMK) for encrypting the exported messages at rest.
 * 1 x AWS Identity and Access Management (IAM) role with a policy that grants permission to write to the Amazon S3 bucket and encrypt the sent files with the AWS KMS CMK.
-* 1 x AWS IAM user with a policy that allows administrator access on the AWS WorkMail organization (```"workmail:*"```) and [AWS CloudShell](https://aws.amazon.com/cloudshell/) service (```"cloudshell:*"```).
+* 1 x AWS IAM user with a policy that allows administrator access on the Amazon WorkMail organization (```"workmail:*"```) and [AWS CloudShell](https://aws.amazon.com/cloudshell/) service (```"cloudshell:*"```).
 
 The following inputs are defined in the [variables.tf](https://github.com/RaduLupan/export-aws-workmail/blob/main/variables.tf) file:
-* **region**: The AWS region where to deploy the S3 bucket in. Must be in the same region where your AWS WorkMail organization lives. In my case that's ```us-east-1```.
+* **region**: The AWS region where to deploy the S3 bucket in. Must be in the same region where your Amazon WorkMail organization lives. In my case that's ```us-east-1```.
 * **s3_prefix**: Prefix to use for the S3 bucket name. A 12-character random string followed by the region code will be appended to the ```s3_prefix``` to construct the S3 bucket name. Defaults to ```aws-workmail-export```.
 * **iam_user**: The name of an existing IAM user with WorkMail and CloudShell admin permissions. If left null a new user will be created. Defaults to null.
 
@@ -68,7 +68,7 @@ That's as far as we can go with Terraform, at the time of this writing in April 
 
 Logon to your AWS console with as an IAM administrator, select the **IAM** service -> **Users** -> **mail-export-admin**. Click the **Security Credentials** tab -> **Console password** and set a password for this user.
 
-## Step 4 - Get your AWS WorkMail Organization ID and mailbox ID
+## Step 4 - Get your Amazon WorkMail Organization ID and mailbox ID
 
 Logon to your AWS account as the ```mail-export-admin``` IAM user, select the WorkMail service in the region where your organization is and make a note of your Organization ID. 
 
