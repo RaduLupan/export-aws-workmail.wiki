@@ -158,4 +158,14 @@ Check the S3 bucket and note the .zip archive that contains the exported mailbox
 
 ![aws-s3-1](./images/aws-s3-1.PNG)
 
-## Step 6 - Import MIME messages into Outlook
+## Step 6 - Import .eml messages into Outlook
+
+Download the .zip file from S3, in my case, ```1e03f25a-39c8-40ce-b61c-794a2fc7b9dd-1618161711-be6a1227-7e1f-331e-a9ef-167822d984be.zip``` rename it and extract the content into a folder.
+
+Note the subfolders corresponding to your Inbox, Sent Items, Deleted Items, etc. where your messages reside in .eml format.
+In my case, after having migrated my wife's email to Office 365, I needed a way to import those .eml messages into Outlook. I used the ```import-eml.vbs``` script that I had found [here](https://www.howto-outlook.com/howto/import-eml-files.htm) which did a pretty good job.
+With your Outlook open, run the ```import-eml.vbs``` script and point to the folder containing the .eml messages that you want to import. Then select the destination folder in your Outlook that will receive those messages. 
+
+![import-eml-1](./images/import-eml-1.PNG)
+
+With my wife's mailbox being almost 7.5GB in size, I had to run the script multiple times as it kept crashing at times but being that I only needed to do one mailbox it was not too bad. 
