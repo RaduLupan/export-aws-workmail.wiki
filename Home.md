@@ -172,3 +172,7 @@ With your Outlook open, run the ```import-eml.vbs``` script and point to the fol
 With my wife's mailbox being almost 7.5GB in size, I had to run the script multiple times as it kept crashing at times but being that I only needed to do one mailbox it was not too bad. 
 
 That's it, now my wife's new mailbox lives happily in Office 365 and she got her old messages back. I can safely delete her user in my Amazon WorkMail organization.
+
+## Conclusion
+
+In this tutorial, I have shown how to export a mailbox from an Amazon WorkMail organization. Terraform came to the rescue for provisioning the prerequisites which if done manually could have been challenging (it definitely was challenging for me when I did the manual test, it took me some time to get the IAM permissions right). The export itself was done via AWS CLI  and I used CloudShell, the browser-based terminal to run the CLI commands. Finally, I showed you how you can import the .eml messages into Outlook using an old-fashion [VB script](https://www.howto-outlook.com/howto/import-eml-files.htm).
